@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TenggatKu: Pelacak Tugas dan Deadline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="atas">
+    <h1>TenggatKu</h1>
+    <p>Catat tugas, atur prioritas, dan lihat mana yang sudah lewat deadline.</p>
+  </header>
+
+  <main>
+    <section class="ringkasan" aria-label="Ringkasan">
+      <div><strong id="jmlAktif">0</strong><span>Aktif</span></div>
+      <div class="telat"><strong id="jmlTelat">0</strong><span>Terlambat</span></div>
+      <div class="selesai"><strong id="jmlSelesai">0</strong><span>Selesai</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Tambah tugas</h2>
+      <form id="formTugas" novalidate>
+        <label>Jenis
+          <select id="jenis">
+            <option value="umum">Umum</option>
+            <option value="kuliah">Tugas kuliah</option>
+            <option value="kerja">Tugas kerja</option>
+          </select>
+        </label>
+        <label>Judul tugas
+          <input id="judul" type="text" placeholder="Contoh: Laporan praktikum Java">
+        </label>
+        <label id="labelDetail" hidden><span id="teksDetail">Mata kuliah</span>
+          <input id="detail" type="text">
+        </label>
+        <label>Prioritas
+          <select id="prioritas">
+            <option value="tinggi">Tinggi</option>
+            <option value="sedang" selected>Sedang</option>
+            <option value="rendah">Rendah</option>
+          </select>
+        </label>
+        <label>Deadline
+          <input id="deadline" type="date">
+        </label>
+        <button type="submit">Simpan tugas</button>
+      </form>
+      <p id="pesan" role="alert"></p>
+    </section>
+
+    <section class="panel">
+      <div class="bar">
+        <h2>Daftar tugas</h2>
+        <div class="filter" id="filter">
+          <button data-f="semua" class="on">Semua</button>
+          <button data-f="aktif">Aktif</button>
+          <button data-f="terlambat">Terlambat</button>
+          <button data-f="selesai">Selesai</button>
+        </div>
+      </div>
+      <ul id="daftar"></ul>
+      <p id="kosong" hidden>Belum ada tugas di sini. Isi formulir di atas untuk menambah.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
